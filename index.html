@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echo // Artist Community Platform</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { 
+                        primary: '#6366f1', 
+                        accent: '#ec4899', 
+                        surface: '#050505',
+                        surfaceLight: '#ffffff',
+                        paper: '#121212',
+                        paperLight: '#f3f4f6'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Syne', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styles */
+        body { 
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        
+        h1, h2, h3, h4, h5, h6 { font-family: 'Syne', sans-serif; }
+
+        /* Dark Mode Defaults */
+        .dark body { background-color: #050505; color: #ffffff; }
+        .dark .glass { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .dark .glass-panel { background: #121212; border: 1px solid #333; }
+        
+        /* Light Mode Defaults */
+/* FIX TEXT CONTRAST IN LIGHT MODE */
+html:not(.dark) .text-gray-300 {
+    color: #374151; /* darker */
+}
+
+html:not(.dark) .text-gray-400 {
+    color: #4b5563;
+}
+
+html:not(.dark) .opacity-60 {
+    opacity: 0.85;
+}
+
+html:not(.dark) .opacity-70 {
+    opacity: 0.9;
+}
+
+
+        /* Utilities */
+        .page-section { display: none; animation: fadeIn 0.5s ease-out; }
+        .page-section.active { display: block; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+    </style>
+</head>
+<body class="antialiased flex flex-col min-h-screen">
+
+    <nav id="main-nav" class="fixed top-0 w-full z-50 px-6 py-4 backdrop-blur-xl border-b border-gray-200 dark:border-white/5 transition-colors duration-300 bg-white/70 dark:bg-black/70">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" onclick="router('home1')" class="font-display text-2xl font-black tracking-tighter uppercase dark:text-white text-black">
+                Echo<span class="text-primary">.</span>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-8 text-xs font-bold uppercase tracking-widest dark:text-gray-300 text-gray-600">
+                <a href="#" onclick="router('home1')" class="hover:text-primary transition-colors">Platform</a>
+                <a href="#" onclick="router('agency')" class="hover:text-primary transition-colors">Agency</a>
+                <a href="#" onclick="router('services')" class="hover:text-primary transition-colors">Services</a>
+                <a href="#" onclick="router('blog')" class="hover:text-primary transition-colors">Journal</a>
+                <a href="#" onclick="router('about')" class="hover:text-primary transition-colors">About</a>
+                <a href="#" onclick="router('contact')" class="hover:text-primary transition-colors">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <button onclick="toggleTheme()" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-all">
+                    <i class="fa-solid fa-moon dark:text-white text-gray-800"></i>
+                </button>
+                
+                <button onclick="toggleRTL()" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-white/10 transition-all font-bold text-xs border border-gray-300 dark:border-white/20 w-10 h-10 flex items-center justify-center" title="Toggle RTL">
+                    RTL
+                </button>
+
+                <button onclick="router('login')" class="hidden md:block border border-gray-300 dark:border-white/20 px-6 py-2 rounded-full text-[10px] font-bold uppercase hover:bg-primary hover:text-white hover:border-primary transition-all dark:text-white text-black">
+                    Login
+                </button>
+                <button onclick="router('register')" class="bg-primary text-white px-6 py-2 rounded-full text-[10px] font-bold uppercase hover:bg-accent transition-all shadow-lg shadow-primary/25">
+                    Join
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="app-container" class="flex-grow pt-24 px-4 md:px-0">
+<section id="home1" class="page-section active">
+
+    <!-- HERO -->
+    <div class="min-h-[85vh] flex flex-col justify-center items-center text-center max-w-6xl mx-auto relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/20 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
+
+        <span class="text-accent font-bold tracking-[0.5em] text-[10px] uppercase mb-6 animate-pulse">
+            The Artist-First Ecosystem
+        </span>
+
+        <h1 class="text-5xl md:text-8xl font-black uppercase leading-none mb-8 dark:text-white text-black">
+            Unify Your <br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary via-purple-500 to-accent">
+                Creative Identity
+            </span>
+        </h1>
+
+        <p class="text-lg md:text-xl opacity-70 max-w-2xl mx-auto font-light leading-relaxed mb-12 dark:text-gray-300 text-gray-600">
+            A global platform connecting musicians, visual artists, and storytellers.
+            Showcase your work, find collaborators, and grow your audience in a space built for artistry.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-4">
+            <button onclick="router('register')" class="bg-white text-black px-10 py-5 rounded-full font-bold uppercase text-xs tracking-widest hover:bg-primary hover:text-white transition-all shadow-xl">
+                Join the Collective
+            </button>
+            <button onclick="router('blog')" class="border border-gray-300 dark:border-white/20 px-10 py-5 rounded-full font-bold uppercase text-xs tracking-widest dark:text-white text-black hover:bg-white/10">
+                Read Our Vision
+            </button>
+        </div>
+
+        <!-- STATS -->
+        <div class="grid grid-cols-3 gap-8 md:gap-20 mt-20 border-t border-gray-200 dark:border-white/10 pt-10 opacity-60">
+            <div>
+                <div class="text-3xl font-bold font-display dark:text-white text-black">5k+</div>
+                <div class="text-[10px] uppercase tracking-widest mt-1">Artists Joined</div>
+            </div>
+            <div>
+                <div class="text-3xl font-bold font-display dark:text-white text-black">120+</div>
+                <div class="text-[10px] uppercase tracking-widest mt-1">Countries</div>
+            </div>
+            <div>
+                <div class="text-3xl font-bold font-display dark:text-white text-black">Zero</div>
+                <div class="text-[10px] uppercase tracking-widest mt-1">Commission Fees</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMMUNITY SPOTLIGHT (NICHE SECTION) -->
+    <div class="max-w-7xl mx-auto py-24 px-6 border-t border-gray-200 dark:border-white/10 mt-24">
+        <div class="text-center mb-16">
+            <span class="text-accent font-bold tracking-widest text-[10px] uppercase block mb-3">
+                Community Spotlight
+            </span>
+            <h2 class="text-4xl md:text-5xl font-display font-bold dark:text-white text-black mb-4">
+                Artists Shaping Echo
+            </h2>
+            <p class="opacity-60 max-w-2xl mx-auto dark:text-gray-300 text-gray-600">
+                Independent musicians, bands, and visual artists growing together in one creative ecosystem.
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass-panel p-8 rounded-3xl">
+                <div class="text-xs uppercase tracking-widest opacity-50 mb-2">
+                    Independent Musician
+                </div>
+                <h3 class="text-xl font-bold mb-2 dark:text-white text-black">
+                    Electronic Producer
+                </h3>
+                <p class="text-sm opacity-60 dark:text-gray-300 text-gray-600 mb-4">
+                    Self-released artist building a global listener base through digital platforms.
+                </p>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-primary">
+                    12K+ Monthly Listeners
+                </span>
+            </div>
+
+            <div class="glass-panel p-8 rounded-3xl">
+                <div class="text-xs uppercase tracking-widest opacity-50 mb-2">
+                    Visual Artist
+                </div>
+                <h3 class="text-xl font-bold mb-2 dark:text-white text-black">
+                    Album & Brand Designer
+                </h3>
+                <p class="text-sm opacity-60 dark:text-gray-300 text-gray-600 mb-4">
+                    Creating visual identities for independent bands and music campaigns.
+                </p>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-accent">
+                    Featured in 6 Campaigns
+                </span>
+            </div>
+
+            <div class="glass-panel p-8 rounded-3xl">
+                <div class="text-xs uppercase tracking-widest opacity-50 mb-2">
+                    Band
+                </div>
+                <h3 class="text-xl font-bold mb-2 dark:text-white text-black">
+                    Alternative Rock
+                </h3>
+                <p class="text-sm opacity-60 dark:text-gray-300 text-gray-600 mb-4">
+                    Collaborative band working across borders using remote production tools.
+                </p>
+                <span class="text-[10px] font-bold uppercase tracking-widest text-purple-500">
+                    Touring • 4 Countries
+                </span>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+
+        <section id="agency" class="page-section">
+            <div class="max-w-7xl mx-auto py-20 px-6">
+                <div class="text-center mb-16">
+                    <span class="text-accent font-bold tracking-widest text-[10px] uppercase mb-2 block">The Agency</span>
+                    <h2 class="text-5xl md:text-7xl font-bold font-display mb-6 dark:text-white text-black">Representing Creativity. <br>Managing Talent.</h2>
+                    <p class="text-xl opacity-70 max-w-3xl mx-auto dark:text-gray-300 text-gray-600">
+                        We are a creative agency dedicated to representing musicians, bands, and artistic talent from diverse backgrounds. We help artists grow sustainably by managing opportunities and building strong identities.
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 mb-20">
+                    <div class="glass-panel p-10 rounded-3xl">
+                        <h3 class="text-2xl font-bold mb-6 dark:text-white text-black">What We Do</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <h4 class="font-bold text-primary mb-2">Artist & Band Management</h4>
+                                <p class="text-sm opacity-70 dark:text-gray-300 text-gray-600">We handle bookings, communications, and career planning so you can focus on your craft.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary mb-2">Brand Partnerships</h4>
+                                <p class="text-sm opacity-70 dark:text-gray-300 text-gray-600">Connecting artists with brands for sponsored collaborations and creative campaigns.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary mb-2">Event Booking</h4>
+                                <p class="text-sm opacity-70 dark:text-gray-300 text-gray-600">Managing live performance opportunities including gigs, festivals, and digital showcases.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-10 rounded-3xl">
+                        <h3 class="text-2xl font-bold mb-6 dark:text-white text-black">Booking Process</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start gap-4">
+                                <span class="bg-accent/20 text-accent w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs">1</span>
+                                <p class="text-sm opacity-70 mt-1 dark:text-gray-300 text-gray-600">Submit inquiry or application with portfolio.</p>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="bg-accent/20 text-accent w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs">2</span>
+                                <p class="text-sm opacity-70 mt-1 dark:text-gray-300 text-gray-600">Our team reviews creative direction and fit.</p>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="bg-accent/20 text-accent w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs">3</span>
+                                <p class="text-sm opacity-70 mt-1 dark:text-gray-300 text-gray-600">Representation terms are discussed transparently.</p>
+                            </li>
+                            <li class="flex items-start gap-4">
+                                <span class="bg-accent/20 text-accent w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs">4</span>
+                                <p class="text-sm opacity-70 mt-1 dark:text-gray-300 text-gray-600">We begin managing opportunities and promotion.</p>
+                            </li>
+                        </ul>
+                        <div class="mt-8 pt-8 border-t border-gray-200 dark:border-white/10">
+                            <p class="font-bold mb-2 dark:text-white text-black">Booking Enquiries</p>
+                            <p class="text-sm opacity-60 mb-4">Monday – Friday | Global / Remote</p>
+                            <a href="#" onclick="router('contact')" class="text-primary text-sm font-bold uppercase tracking-widest hover:underline">Contact Us &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="page-section">
+            <div class="max-w-7xl mx-auto py-20 px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-5xl font-display font-bold mb-4 dark:text-white text-black">Our Services</h2>
+                    <p class="opacity-60 dark:text-gray-300 text-gray-600">Comprehensive solutions for the modern artist.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="glass-panel p-8 rounded-3xl hover:border-primary transition-all duration-300 group">
+                        <div class="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center text-primary text-xl mb-6 group-hover:scale-110 transition-transform"><i class="fa-solid fa-bullhorn"></i></div>
+                        <h3 class="text-xl font-bold mb-3 dark:text-white text-black">Artist & Band Promotion</h3>
+                        <p class="text-sm opacity-60 dark:text-gray-400 text-gray-600 mb-6 leading-relaxed">
+                            Gain visibility through curated strategies. We promote releases and stories across digital channels, building a brand identity that matches your sound.
+                        </p>
+                       
+                    </div>
+
+                    <div class="glass-panel p-8 rounded-3xl hover:border-primary transition-all duration-300 group">
+                        <div class="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center text-accent text-xl mb-6 group-hover:scale-110 transition-transform"><i class="fa-solid fa-users"></i></div>
+                        <h3 class="text-xl font-bold mb-3 dark:text-white text-black">Collaboration Network</h3>
+                        <p class="text-sm opacity-60 dark:text-gray-400 text-gray-600 mb-6 leading-relaxed">
+                            Connect with musicians, producers, and visual artists. Discover collaborators who match your style for cross-genre and cross-cultural projects.
+                        </p>
+                       
+                    </div>
+
+                    <div class="glass-panel p-8 rounded-3xl hover:border-primary transition-all duration-300 group">
+                        <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center text-purple-500 text-xl mb-6 group-hover:scale-110 transition-transform"><i class="fa-solid fa-laptop-code"></i></div>
+                        <h3 class="text-xl font-bold mb-3 dark:text-white text-black">Portfolio Hosting</h3>
+                        <p class="text-sm opacity-60 dark:text-gray-400 text-gray-600 mb-6 leading-relaxed">
+                            Professional portfolio spaces for artists. Highlight music, visuals, and achievements with clean, modern designs optimized for all devices.
+                        </p>
+                       
+                    </div>
+
+                    <div class="glass-panel p-8 rounded-3xl hover:border-primary transition-all duration-300 group">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center text-green-500 text-xl mb-6 group-hover:scale-110 transition-transform"><i class="fa-solid fa-calendar-check"></i></div>
+                        <h3 class="text-xl font-bold mb-3 dark:text-white text-black">Event Opportunities</h3>
+                        <p class="text-sm opacity-60 dark:text-gray-400 text-gray-600 mb-6 leading-relaxed">
+                            We connect artists with performance opportunities, online showcases, and live gigs, partnering with venues and organizers globally.
+                        </p>
+                        
+                    </div>
+
+                    <div class="glass-panel p-8 rounded-3xl hover:border-primary transition-all duration-300 group">
+                        <div class="w-12 h-12 bg-yellow-500/20 rounded-xl flex items-center justify-center text-yellow-500 text-xl mb-6 group-hover:scale-110 transition-transform"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h3 class="text-xl font-bold mb-3 dark:text-white text-black">Education & Guidance</h3>
+                        <p class="text-sm opacity-60 dark:text-gray-400 text-gray-600 mb-6 leading-relaxed">
+                            Workshops and expert sessions on branding, distribution, and creative strategy to help you navigate the modern music industry.
+                        </p>
+                       
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="blog" class="page-section">
+            <div class="max-w-7xl mx-auto py-20 px-6">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-12 border-b border-gray-200 dark:border-white/10 pb-8 gap-4">
+                    <div>
+                        <span class="text-accent font-bold tracking-widest text-[10px] uppercase mb-2 block">Echo Editorial</span>
+                        <h2 class="text-5xl font-display font-bold dark:text-white text-black">The Journal</h2>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="blog-grid-container">
+                    </div>
+            </div>
+        </section>
+
+        <section id="blog-details" class="page-section">
+            <div class="max-w-6xl mx-auto py-20 px-6">
+                <button onclick="router('blog')" class="mb-8 text-xs font-bold uppercase tracking-widest opacity-50 hover:opacity-100 dark:text-white text-black transition-opacity">&larr; Back to Journal</button>
+                
+                <div class="grid lg:grid-cols-12 gap-12 items-start">
+                    <div class="lg:col-span-8">
+                        <div class="mb-8">
+                            <div class="flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-primary mb-4">
+                                <span id="blog-detail-category">Category</span>
+                                <span class="w-1 h-1 rounded-full bg-current"></span>
+                                <span id="blog-detail-date">Date</span>
+                            </div>
+                            <h1 id="blog-detail-title" class="text-3xl md:text-5xl font-display font-bold mb-8 leading-tight dark:text-white text-black">Blog Title</h1>
+                            
+                            <div id="blog-detail-image-container" class="mb-8 hidden rounded-2xl overflow-hidden shadow-2xl">
+                                <img id="blog-detail-image" src="" alt="Cover" class="w-full h-auto object-cover">
+                            </div>
+
+                            <div class="w-full h-[1px] bg-gray-200 dark:bg-white/10 mb-8"></div>
+                        </div>
+
+                        <div id="blog-detail-content" class="prose dark:prose-invert prose-lg max-w-none dark:text-gray-300 text-gray-700 leading-relaxed font-sans">
+                            </div>
+                    </div>
+
+                    <aside class="lg:col-span-4 sticky top-24">
+                        <div class="space-y-6">
+                            <div class="glass-panel p-8 rounded-3xl">
+                                <h4 class="font-bold uppercase text-xs tracking-widest mb-6 dark:text-white text-black border-b border-gray-200 dark:border-white/10 pb-4">Related Updates</h4>
+                                <ul id="related-posts-list" class="space-y-6">
+                                    </ul>
+                            </div>
+
+                            <div class="bg-primary/10 border border-primary/20 p-8 rounded-3xl">
+                                <h4 class="font-bold uppercase text-xs tracking-widest mb-2 text-primary">Stay Connected</h4>
+                                <p class="text-xs opacity-70 mb-4 dark:text-white text-black">Get the latest artist opportunities sent to your inbox.</p>
+                                <input type="email" placeholder="Your Email" class="w-full bg-white dark:bg-black/20 border border-transparent focus:border-primary rounded-lg p-3 text-xs outline-none mb-2 dark:text-white text-black placeholder-gray-500">
+                                <button class="w-full bg-primary text-white py-2 rounded-lg text-xs font-bold uppercase hover:bg-primary/90 transition-colors">Subscribe</button>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="page-section">
+            <div class="max-w-7xl mx-auto py-20 px-6">
+                <div class="grid md:grid-cols-2 gap-16 items-start mb-20">
+                    <div>
+                        <h2 class="text-6xl font-display font-bold mb-8 dark:text-white text-black">We Are <br>Echo.</h2>
+                        <h3 class="text-xl font-bold mb-4 text-primary">A Creative Space Built for Music, Bands & Artistry</h3>
+                        <p class="text-lg opacity-80 mb-6 dark:text-gray-300 text-gray-600 leading-relaxed">
+                            We are a creative platform and agency dedicated to supporting musicians, bands, and artistic talent from around the world. Our purpose is to create a space where creativity is respected, voices are heard, and artists are empowered to grow on their own terms.
+                        </p>
+                        <p class="opacity-70 dark:text-gray-400 text-gray-600 leading-relaxed">
+                            Founded with a passion for music and community, we exist to bridge the gap between artistic expression and professional opportunity. The idea started with a simple question — why should talent struggle to be seen?
+                        </p>
+                    </div>
+                    
+                    <div class="space-y-8">
+                        <div class="glass-panel p-8 rounded-3xl">
+                            <h4 class="text-2xl font-bold mb-4 dark:text-white text-black">Our Mission</h4>
+                            <p class="opacity-70 dark:text-gray-300 text-gray-600">To empower artists by providing the tools, opportunities, and support they need to succeed. We aim to create a trusted ecosystem that values originality.</p>
+                        </div>
+                        <div class="glass-panel p-8 rounded-3xl">
+                            <h4 class="text-2xl font-bold mb-4 dark:text-white text-black">Our Vision</h4>
+                            <p class="opacity-70 dark:text-gray-300 text-gray-600">We envision a global creative network where artists, bands, and collaborators connect beyond boundaries. Community-driven growth is the future of music.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 dark:border-white/10 pt-16">
+                    <h3 class="text-center text-3xl font-display font-bold mb-10 dark:text-white text-black">What Makes Us Different</h3>
+                    <div class="flex flex-wrap justify-center gap-6">
+                        <span class="px-6 py-3 rounded-full border border-gray-200 dark:border-white/10 text-sm font-bold uppercase tracking-widest dark:text-white text-black">Artists First</span>
+                        <span class="px-6 py-3 rounded-full border border-gray-200 dark:border-white/10 text-sm font-bold uppercase tracking-widest dark:text-white text-black">Transparency</span>
+                        <span class="px-6 py-3 rounded-full border border-gray-200 dark:border-white/10 text-sm font-bold uppercase tracking-widest dark:text-white text-black">Quality over Quantity</span>
+                        <span class="px-6 py-3 rounded-full border border-gray-200 dark:border-white/10 text-sm font-bold uppercase tracking-widest dark:text-white text-black">Collaboration</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="page-section">
+            <div class="max-w-7xl mx-auto py-20 px-6">
+                <div class="grid md:grid-cols-2 gap-16">
+                    <div>
+                        <h2 class="text-5xl font-display font-bold mb-8 dark:text-white text-black">Get in Touch</h2>
+                        <p class="text-xl mb-8 dark:text-gray-300 text-gray-600">For event bookings, collaborations, or brand partnerships, please reach out to us directly.</p>
+                        
+                        <div class="space-y-6 text-lg dark:text-gray-300 text-gray-700">
+                            <div class="glass-panel p-6 rounded-2xl flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary"><i class="fa-solid fa-envelope"></i></div>
+                                <div>
+                                    <div class="text-xs uppercase font-bold opacity-50">Email</div>
+                                    <div class="font-bold">contact@echo.com</div>
+                                </div>
+                            </div>
+                            <div class="glass-panel p-6 rounded-2xl flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center text-accent"><i class="fa-solid fa-clock"></i></div>
+                                <div>
+                                    <div class="text-xs uppercase font-bold opacity-50">Availability</div>
+                                    <div class="font-bold">Monday – Friday</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <form class="glass-panel p-10 rounded-3xl space-y-6" onsubmit="event.preventDefault(); alert('Message sent!');">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-widest mb-2 opacity-60 dark:text-white text-black">Full Name</label>
+                            <input type="text" placeholder="Enter your full name" required class="w-full bg-gray-100 dark:bg-white/5 border border-transparent focus:border-primary rounded-lg p-3 outline-none transition-all dark:text-white text-black">
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-widest mb-2 opacity-60 dark:text-white text-black">Mobile</label>
+                                <input type="tel" placeholder="+1 234 567 890" required class="w-full bg-gray-100 dark:bg-white/5 border border-transparent focus:border-primary rounded-lg p-3 outline-none transition-all dark:text-white text-black">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-widest mb-2 opacity-60 dark:text-white text-black">Email</label>
+                                <input type="email" placeholder="john@example.com" required class="w-full bg-gray-100 dark:bg-white/5 border border-transparent focus:border-primary rounded-lg p-3 outline-none transition-all dark:text-white text-black">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-widest mb-2 opacity-60 dark:text-white text-black">Message</label>
+                            <textarea rows="5" placeholder="How can we help you?" required class="w-full bg-gray-100 dark:bg-white/5 border border-transparent focus:border-primary rounded-lg p-3 outline-none transition-all dark:text-white text-black"></textarea>
+                        </div>
+                        <button class="w-full bg-primary text-white py-4 rounded-xl font-bold uppercase tracking-widest text-xs hover:bg-accent transition-colors">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="login" class="page-section">
+            <div class="min-h-[80vh] flex items-center justify-center px-4">
+                <div class="glass-panel p-10 rounded-3xl w-full max-w-md text-center">
+                    <h2 class="text-3xl font-display font-bold mb-2 dark:text-white text-black">Login</h2>
+                    <p class="text-sm opacity-50 mb-8 dark:text-gray-300 text-gray-600">Access your artist dashboard.</p>
+                    <div class="space-y-4 mb-8">
+                        <input type="email" placeholder="Email" class="w-full bg-gray-100 dark:bg-white/5 rounded-lg p-4 outline-none dark:text-white text-black">
+                        <input type="password" placeholder="Password" class="w-full bg-gray-100 dark:bg-white/5 rounded-lg p-4 outline-none dark:text-white text-black">
+                    </div>
+                    <button onclick="router('home1')" class="w-full bg-primary text-white py-4 rounded-xl font-bold mb-4">Log In</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="register" class="page-section">
+             <div class="min-h-[80vh] flex items-center justify-center px-4">
+                <div class="glass-panel p-10 rounded-3xl w-full max-w-md text-center">
+                    <h2 class="text-3xl font-display font-bold mb-2 dark:text-white text-black">Join Us</h2>
+                    <p class="text-sm opacity-50 mb-8 dark:text-gray-300 text-gray-600">Start your creative journey.</p>
+                    <div class="space-y-4 mb-8">
+                        <input type="text" placeholder="Artist Name" class="w-full bg-gray-100 dark:bg-white/5 rounded-lg p-4 outline-none dark:text-white text-black">
+                        <input type="email" placeholder="Email" class="w-full bg-gray-100 dark:bg-white/5 rounded-lg p-4 outline-none dark:text-white text-black">
+                    </div>
+                    <button onclick="router('login')" class="w-full bg-white text-black py-4 rounded-xl font-bold mb-4">Create Account</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+  <footer class="border-t border-gray-200 dark:border-white/10 bg-white dark:bg-black/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-3 gap-12">
+
+        <!-- Brand -->
+        <div>
+            <div class="font-display text-2xl font-black uppercase dark:text-white text-black mb-4">
+                Echo<span class="text-primary">.</span>
+            </div>
+            <p class="text-sm opacity-60 dark:text-gray-300 text-gray-600 max-w-sm">
+                A global artist-first platform connecting musicians, bands, and creative communities.
+            </p>
+        </div>
+
+        <!-- Navigation (same as header) -->
+        <div class="grid grid-cols-2 gap-6 text-xs font-bold uppercase tracking-widest dark:text-gray-300 text-gray-600">
+            <a href="#" onclick="router('home1')" class="hover:text-primary">Platform</a>
+            <a href="#" onclick="router('agency')" class="hover:text-primary">Agency</a>
+            <a href="#" onclick="router('services')" class="hover:text-primary">Services</a>
+            <a href="#" onclick="router('blog')" class="hover:text-primary">Journal</a>
+            <a href="#" onclick="router('about')" class="hover:text-primary">About</a>
+            <a href="#" onclick="router('contact')" class="hover:text-primary">Contact</a>
+        </div>
+
+        <!-- Actions + Social -->
+        <div class="flex flex-col gap-6">
+            <div class="flex gap-4">
+                <button onclick="router('login')" class="border border-gray-300 dark:border-white/20 px-6 py-2 rounded-full text-[10px] font-bold uppercase hover:bg-primary hover:text-white transition-all">
+                    Login
+                </button>
+                <button onclick="router('register')" class="bg-primary text-white px-6 py-2 rounded-full text-[10px] font-bold uppercase hover:bg-accent transition-all">
+                    Join
+                </button>
+            </div>
+
+            <div class="flex gap-6 text-xs font-bold uppercase tracking-widest opacity-60">
+                <a href="#" class="hover:text-primary">Instagram</a>
+                <a href="#" class="hover:text-primary">Spotify</a>
+                <a href="#" class="hover:text-primary">Twitter</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="border-t border-gray-200 dark:border-white/10 py-6 text-center text-[9px] font-bold uppercase tracking-[0.4em] opacity-40 dark:text-white text-black">
+        © 2025 Echo Creative Group
+    </div>
+</footer>
+
+
+    <script>
+        // --- DATA: Blog Posts (Updated with your content) ---
+        const blogPosts = [
+            {
+                id: 0,
+                category: "Industry",
+                date: "Dec 15, 2025",
+                title: "The Future of Independent Music",
+                excerpt: "Exploring how technology and community are reshaping the industry for indie artists, moving away from major labels to decentralized growth.",
+                // Added Cover Picture for First Journal
+                image: "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?q=80&w=1200&auto=format&fit=crop", 
+                content: `
+                    <p class="mb-6">Exploring how technology and community are reshaping the industry for indie artists. The era of the gatekeeper is fading, replaced by direct-to-fan relationships and community support.</p>
+                    <p class="mb-6">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. We are seeing a shift where artists own their data, their masters, and their future.</p>
+                    <p>Technology is not just a tool; it is the bridge connecting the bedroom producer to a global audience.</p>
+                `
+            },
+            {
+                id: 1,
+                category: "Collaboration",
+                date: "Dec 12, 2025",
+                title: "Collaborating Across Borders",
+                excerpt: "How remote tools are enabling bands to form without ever meeting in person. The studio is now global.",
+                image: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1200", 
+                content: `
+                    <p class="mb-6">How remote tools are enabling bands to form without ever meeting in person. The barriers of geography have dissolved.</p>
+                    <p class="mb-6">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. From London to Tokyo, a riff can travel the world in seconds.</p>
+                `
+            },
+            {
+                id: 2,
+                category: "Artistry",
+                date: "Dec 10, 2025",
+                title: "Visuals in Audio",
+                excerpt: "Why album art still matters in the streaming era. A look at the connection between visual identity and sonic perception.",
+                image: "https://images.unsplash.com/photo-1493225255756-d9584f8606e9?q=80&w=1200", 
+                content: `
+                    <p class="mb-6">Why album art still matters in the streaming era. In a world of thumbnails, your visual identity is your first impression.</p>
+                    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Visuals provide the context for the soundscape.</p>
+                `
+            }
+        ];
+
+        // --- 1. Render Blog Grid ---
+        function renderBlogGrid() {
+            const container = document.getElementById('blog-grid-container');
+            container.innerHTML = ''; 
+
+            blogPosts.forEach(post => {
+                const card = `
+                    <article class="glass-panel rounded-3xl overflow-hidden cursor-pointer hover:transform hover:-translate-y-2 transition-all duration-300 flex flex-col h-full group border border-transparent hover:border-primary/30" onclick="openBlog(${post.id})">
+                        <div class="h-48 bg-gray-800 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style="background-image: url('${post.image}');"></div>
+                        <div class="p-8 flex-grow flex flex-col">
+                            <div class="text-[10px] font-bold tracking-widest text-primary mb-3 uppercase">${post.category}</div>
+                            <h3 class="text-xl font-bold mb-3 dark:text-white text-black line-clamp-2">${post.title}</h3>
+                            <p class="text-sm opacity-60 mb-6 dark:text-gray-400 text-gray-600 line-clamp-3 flex-grow leading-relaxed">${post.excerpt}</p>
+                            <div class="flex justify-between items-center text-xs opacity-40 dark:text-white text-black mt-auto">
+                                <span>${post.date}</span>
+                                <span class="group-hover:text-primary transition-colors font-bold">Read &rarr;</span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+                container.innerHTML += card;
+            });
+        }
+
+        // --- 2. Open Blog Detail ---
+        function openBlog(id) {
+            const post = blogPosts.find(p => p.id === id);
+            if (!post) return;
+
+            document.getElementById('blog-detail-category').innerText = post.category;
+            document.getElementById('blog-detail-date').innerText = post.date;
+            document.getElementById('blog-detail-title').innerText = post.title;
+            document.getElementById('blog-detail-content').innerHTML = post.content;
+
+            // Handle Cover Image
+            const imgContainer = document.getElementById('blog-detail-image-container');
+            const img = document.getElementById('blog-detail-image');
+            
+            if (id === 0) { // Specific request: Cover picture for first journal
+                img.src = post.image;
+                imgContainer.classList.remove('hidden');
+            } else {
+                imgContainer.classList.add('hidden');
+            }
+
+            // Related Posts
+            const relatedContainer = document.getElementById('related-posts-list');
+            relatedContainer.innerHTML = '';
+            
+            blogPosts.filter(p => p.id !== id).forEach(related => {
+                const li = `
+                    <li onclick="openBlog(${related.id})" class="cursor-pointer group">
+                        <div class="text-[10px] uppercase font-bold text-accent mb-1 group-hover:text-white transition-colors">${related.category}</div>
+                        <div class="text-sm font-bold opacity-80 dark:text-gray-200 text-gray-800 group-hover:text-primary transition-colors">${related.title}</div>
+                    </li>
+                `;
+                relatedContainer.innerHTML += li;
+            });
+
+            router('blog-details');
+        }
+
+        // --- 3. Router ---
+        function router(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // --- 4. Theme Toggle ---
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // --- 5. RTL Toggle (ADDED) ---
+        function toggleRTL() {
+            const html = document.documentElement;
+            if (html.getAttribute('dir') === 'ltr') {
+                html.setAttribute('dir', 'rtl');
+                localStorage.setItem('dir', 'rtl');
+            } else {
+                html.setAttribute('dir', 'ltr');
+                localStorage.setItem('dir', 'ltr');
+            }
+        }
+
+        // --- Init ---
+        if (localStorage.theme === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+            document.documentElement.classList.remove('dark');
+        } else {
+            document.documentElement.classList.add('dark');
+        }
+        
+        // Init RTL (ADDED)
+        if (localStorage.dir === 'rtl') {
+            document.documentElement.setAttribute('dir', 'rtl');
+        }
+        
+        renderBlogGrid();
+    </script>
+</body>
+</html>
